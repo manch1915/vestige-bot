@@ -173,6 +173,14 @@ async def _maybe_rescue_one_time(
 
     media = extract_media(original)
     if media is None:
+        # Content type and unknown API fields only, never the text: enough to
+        # tell whether Telegram stripped the file from a view-once original.
+        log.info(
+            "owner reply to %s without a file: content_type=%s extra=%s",
+            original.message_id,
+            original.content_type,
+            sorted(_extra_keys(original)),
+        )
         return
     if original.from_user and original.from_user.id == connection.owner_id:
         return  # the owner's own file, nothing to rescue
@@ -201,3 +209,8 @@ async def _maybe_rescue_one_time(
         )
     elif caption is None:
         await bot.send_message(connection.owner_chat_id, card, parse_mode="HTML")
+
+
+def _extra_keys(message: Message) -> list[str]:
+    extra = getattr(message, "model_extra", None)
+    return list(extra) if isinstance(extra, dict) else []
