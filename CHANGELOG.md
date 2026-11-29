@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- View-once rescue no longer ends with "the file is gone" when Telegram refuses to
+  re-send the file by its id: the bot downloads it and uploads the bytes, and sends
+  it as a document if the owner does not accept video or voice messages.
+
 ## [0.1.0] — 2026-09-10
 
 First release.
