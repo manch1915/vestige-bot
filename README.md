@@ -1,6 +1,6 @@
 # Vestige
 
-A Telegram Business bot that keeps what your chat partner takes back — deleted messages, edited messages, and view-once media.
+A Telegram Business bot that keeps what your chat partner takes back: deleted and edited messages.
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/manch1915/vestige-bot/ci.yml?branch=main)](https://github.com/manch1915/vestige-bot/actions)
@@ -32,8 +32,8 @@ chat with your own bot.
 - **🗑 Deletion alerts** — the moment a message is deleted for both sides, the saved copy
   arrives in your chat with the bot, text and attachment alike.
 - **✏️ Edit alerts** — both the old and the new version of an edited message, side by side.
-- **🔥 View-once rescue** — reply to a self-destructing photo, video or voice message
-  *before* opening it, and it lands in your chat as an ordinary file.
+- **🔥 View-once media** can no longer be saved. After recent updates, Telegram does not
+  pass view-once photos, videos and video messages to bots.
 - **⚙️ Settings section** — every alert type is a switch at `t.me/<your-bot>?start=settings`.
   Edit notifications getting noisy? Turn just those off.
 - **🌐 Russian and English** interface, switchable from the settings screen.
@@ -86,7 +86,6 @@ missing, it says so instead of failing silently.
 | You want | You do |
 | --- | --- |
 | Catch deletions and edits | Nothing — it works from the moment you connect |
-| Save a view-once file | Reply to it with any message **before** you open it |
 | Turn an alert off | `/settings`, or open `t.me/<your-bot>?start=settings` |
 | See what is stored | `/status` |
 | Erase everything stored | `/purge` |
@@ -154,7 +153,8 @@ deleted_business_messages──▶  pop snapshots by id           ──▶  del
 | `render.py` | The notification cards |
 | `janitor.py` | Retention sweeps |
 
-View-once detection is deliberately defensive: the Bot API has no documented, stable flag
+Telegram no longer passes view-once media to bots, so this code only runs if a file does
+arrive in a reply. View-once detection is deliberately defensive: the Bot API has no documented, stable flag
 for self-destructing media, so `media.is_one_time()` checks every known spelling
 (`view_once`, `ttl_seconds`, …) on both the message and the media object, reading them out
 of aiogram's `model_extra` so a new field name works without a library upgrade. If

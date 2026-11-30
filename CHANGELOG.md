@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The bot and the README no longer promise to save view-once media: after recent
+  updates, Telegram does not pass it to bots.
+
 ### Fixed
 
 - View-once rescue no longer ends with "the file is gone" when Telegram refuses to

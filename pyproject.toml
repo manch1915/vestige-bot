@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "vestige-bot"
 version = "0.1.0"
-description = "Telegram Business bot that keeps the traces of deleted, edited and view-once messages"
+description = "Telegram Business bot that keeps the traces of deleted and edited messages"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

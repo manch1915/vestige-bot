@@ -164,24 +164,15 @@ async def _maybe_rescue_one_time(
     Telegram delivers the replied-to message inside the reply, so the file is
     still reachable at this moment — once the owner opens it, it is gone.
     """
-    is_owner_reply = bool(message.from_user and message.from_user.id == connection.owner_id)
-    if not is_owner_reply:
-        return
     original = message.reply_to_message
     if original is None:
-        _log_reply_without_original(message)
+        return
+    is_owner_reply = bool(message.from_user and message.from_user.id == connection.owner_id)
+    if not is_owner_reply:
         return
 
     media = extract_media(original)
     if media is None:
-        # Content type and unknown API fields only, never the text: enough to
-        # tell whether Telegram stripped the file from a view-once original.
-        log.info(
-            "owner reply to %s without a file: content_type=%s extra=%s",
-            original.message_id,
-            original.content_type,
-            sorted(_extra_keys(original)),
-        )
         return
     if original.from_user and original.from_user.id == connection.owner_id:
         return  # the owner's own file, nothing to rescue
@@ -210,28 +201,3 @@ async def _maybe_rescue_one_time(
         )
     elif caption is None:
         await bot.send_message(connection.owner_chat_id, card, parse_mode="HTML")
-
-
-def _log_reply_without_original(message: Message) -> None:
-    """Log what else Telegram put in place of ``reply_to_message``, if anything.
-
-    Field names and media kinds only, never the text.
-    """
-    found: dict[str, object] = {}
-    if message.external_reply is not None:
-        media = extract_media(message.external_reply)  # type: ignore[arg-type]
-        found["external_reply"] = media.kind if media else message.external_reply.origin.type
-    if message.quote is not None:
-        found["quote"] = True
-    if message.reply_to_story is not None:
-        found["reply_to_story"] = True
-    extra = _extra_keys(message)
-    if extra:
-        found["extra"] = sorted(extra)
-    if found:
-        log.info("owner message %s has no reply_to_message: %s", message.message_id, found)
-
-
-def _extra_keys(message: Message) -> list[str]:
-    extra = getattr(message, "model_extra", None)
-    return list(extra) if isinstance(extra, dict) else []

@@ -11,8 +11,9 @@ RU: dict[str, str] = {
         "<b>Vestige</b> — хранитель следов.\n\n"
         "Я подключаюсь к вашему аккаунту как чат-бот и сохраняю то, что исчезает:\n"
         "• 🗑 <b>удалённые сообщения</b> — пришлю копию сразу после удаления;\n"
-        "• ✏️ <b>изменённые сообщения</b> — покажу старую и новую версию;\n"
-        "• 🔥 <b>одноразовые медиа</b> — ответьте на файл до просмотра, и он останется у вас.\n\n"
+        "• ✏️ <b>изменённые сообщения</b> — покажу старую и новую версию.\n\n"
+        "Одноразовые фото и видео сохранить больше нельзя: после недавних обновлений "
+        "Telegram не передаёт их ботам.\n\n"
         "<b>Как подключить (Telegram Premium не нужен):</b>\n"
         "1. Откройте свой профиль и нажмите «Изм.»\n"
         "2. Найдите раздел «Автоматизация чатов»\n"
@@ -26,8 +27,8 @@ RU: dict[str, str] = {
         "/status — состояние подключения и статистика\n"
         "/purge — стереть все сохранённые снимки\n"
         "/help — эта справка\n\n"
-        "<b>Одноразовые медиа.</b> Перед просмотром ответьте на одноразовый файл "
-        "любым сообщением — я сохраню его вам."
+        "<b>Одноразовые медиа.</b> Сохранить их больше нельзя: после недавних обновлений "
+        "Telegram не передаёт их ботам."
     ),
     "settings_title": ("⚙️ <b>Настройки</b>\n\nНажмите на пункт, чтобы включить или отключить его."),
     "settings_saved": "Сохранено",
@@ -75,9 +76,9 @@ EN: dict[str, str] = {
         "<b>Vestige</b> — the keeper of traces.\n\n"
         "I connect to your account as a chatbot and save what disappears:\n"
         "• 🗑 <b>deleted messages</b> — a copy arrives the moment they are gone;\n"
-        "• ✏️ <b>edited messages</b> — you get both the old and the new version;\n"
-        "• 🔥 <b>view-once media</b> — reply to the file before opening it "
-        "and it stays with you.\n\n"
+        "• ✏️ <b>edited messages</b> — you get both the old and the new version.\n\n"
+        "View-once photos and videos can no longer be saved: after recent updates, "
+        "Telegram does not pass them to bots.\n\n"
         "<b>How to connect (no Telegram Premium needed):</b>\n"
         "1. Open your profile and tap “Edit”\n"
         "2. Find the “Chatbots” section\n"
@@ -91,8 +92,8 @@ EN: dict[str, str] = {
         "/status — connection state and statistics\n"
         "/purge — wipe every stored snapshot\n"
         "/help — this message\n\n"
-        "<b>View-once media.</b> Reply to the file with any message before opening it "
-        "and I will save it for you."
+        "<b>View-once media.</b> These can no longer be saved: after recent updates, "
+        "Telegram does not pass them to bots."
     ),
     "settings_title": "⚙️ <b>Settings</b>\n\nTap an item to turn it on or off.",
     "settings_saved": "Saved",
