@@ -164,11 +164,12 @@ async def _maybe_rescue_one_time(
     Telegram delivers the replied-to message inside the reply, so the file is
     still reachable at this moment — once the owner opens it, it is gone.
     """
-    original = message.reply_to_message
-    if original is None:
-        return
     is_owner_reply = bool(message.from_user and message.from_user.id == connection.owner_id)
     if not is_owner_reply:
+        return
+    original = message.reply_to_message
+    if original is None:
+        _log_reply_without_original(message)
         return
 
     media = extract_media(original)
@@ -209,6 +210,26 @@ async def _maybe_rescue_one_time(
         )
     elif caption is None:
         await bot.send_message(connection.owner_chat_id, card, parse_mode="HTML")
+
+
+def _log_reply_without_original(message: Message) -> None:
+    """Log what else Telegram put in place of ``reply_to_message``, if anything.
+
+    Field names and media kinds only, never the text.
+    """
+    found: dict[str, object] = {}
+    if message.external_reply is not None:
+        media = extract_media(message.external_reply)  # type: ignore[arg-type]
+        found["external_reply"] = media.kind if media else message.external_reply.origin.type
+    if message.quote is not None:
+        found["quote"] = True
+    if message.reply_to_story is not None:
+        found["reply_to_story"] = True
+    extra = _extra_keys(message)
+    if extra:
+        found["extra"] = sorted(extra)
+    if found:
+        log.info("owner message %s has no reply_to_message: %s", message.message_id, found)
 
 
 def _extra_keys(message: Message) -> list[str]:
