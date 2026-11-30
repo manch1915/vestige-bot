@@ -67,8 +67,7 @@ def is_one_time(message: Message) -> bool:
 
     The Bot API does not expose a stable, documented flag for it, so we look for
     any of the known spellings both on the message and on the media object. When
-    Telegram sends nothing at all we return ``False`` and let the user's
-    ``capture_any_media`` preference decide.
+    Telegram sends nothing at all we return ``False``.
     """
     candidates: list[Any] = [message]
     media = extract_media(message)

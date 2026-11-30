@@ -180,7 +180,7 @@ async def _maybe_rescue_one_time(
     prefs = await storage.get_prefs(connection.owner_id)
     if not prefs.capture_once:
         return
-    if not (is_one_time(original) or prefs.capture_any_media):
+    if not is_one_time(original):
         return
 
     card = once_card(original, prefs.language, media.kind)

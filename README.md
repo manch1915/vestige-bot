@@ -158,8 +158,7 @@ arrive in a reply. View-once detection is deliberately defensive: the Bot API ha
 for self-destructing media, so `media.is_one_time()` checks every known spelling
 (`view_once`, `ttl_seconds`, …) on both the message and the media object, reading them out
 of aiogram's `model_extra` so a new field name works without a library upgrade. If
-Telegram sends no marker at all, the `capture_any_media` preference decides whether to
-save the file anyway.
+Telegram sends no marker at all, the file is not saved.
 
 ## Privacy
 

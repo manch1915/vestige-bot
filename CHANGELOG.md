@@ -10,6 +10,8 @@ All notable changes to this project are documented here. The format follows
 
 - The bot and the README no longer promise to save view-once media: after recent
   updates, Telegram does not pass it to bots.
+- `/settings` no longer shows the view-once switches, and the "save any replied-to media"
+  preference is no longer used.
 
 ### Fixed
 

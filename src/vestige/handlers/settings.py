@@ -17,10 +17,14 @@ router = Router(name="settings")
 
 CALLBACK_PREFIX = "pref"
 
+# Telegram does not pass view-once media to bots, so its switches are not shown.
+HIDDEN_KEYS = frozenset({"capture_once", "capture_any_media"})
+SHOWN_KEYS = tuple(key for key in PREF_KEYS if key not in HIDDEN_KEYS)
+
 
 def settings_keyboard(prefs: Prefs) -> InlineKeyboardMarkup:
     rows: list[list[InlineKeyboardButton]] = []
-    for key in PREF_KEYS:
+    for key in SHOWN_KEYS:
         enabled = getattr(prefs, key)
         mark = "✅" if enabled else "☑️"
         state = t(prefs.language, "pref_on" if enabled else "pref_off")
@@ -66,7 +70,7 @@ async def toggle(callback: CallbackQuery, storage: Storage) -> None:
     if key == "lang":
         prefs = await storage.get_prefs(owner_id)
         prefs = await storage.set_language(owner_id, next_language(prefs.language))
-    elif key in PREF_KEYS:
+    elif key in SHOWN_KEYS:
         prefs = await storage.toggle_pref(owner_id, key)
     else:
         await callback.answer()
